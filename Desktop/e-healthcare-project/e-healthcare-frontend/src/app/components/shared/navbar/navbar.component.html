@@ -1,0 +1,29 @@
+<!-- src/app/components/shared/navbar/navbar.component.html -->
+<nav class="navbar">
+  <div class="nav-container">
+    <!-- Brand -->
+    <div class="navbar-brand">
+      <a routerLink="/" class="brand-link">
+        🏥 E-Healthcare
+      </a>
+    </div>
+    
+    <!-- Navigation Links -->
+    <div class="navbar-nav">
+      <a 
+        routerLink="/doctors" 
+        class="nav-link"
+        [class.active]="isRouteActive('doctors')"
+      >
+        👨‍⚕️ Doctors
+      </a>
+      <a 
+        routerLink="/patients" 
+        class="nav-link"
+        [class.active]="isRouteActive('patients')"
+      >
+        🏥 Patients
+      </a>
+    </div>
+  </div>
+</nav>

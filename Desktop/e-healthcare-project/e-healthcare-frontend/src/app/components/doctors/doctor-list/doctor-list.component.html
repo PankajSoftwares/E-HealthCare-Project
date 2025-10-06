@@ -1,0 +1,110 @@
+<!-- src/app/components/doctors/doctor-list/doctor-list.component.html -->
+<div class="doctor-list-container">
+  <!-- Header Section -->
+  <div class="header">
+    <h2>Doctors Management</h2>
+    <button class="btn btn-primary" (click)="addDoctor()">
+      <i class="icon-plus"></i> Add New Doctor
+    </button>
+  </div>
+
+  <!-- Search Section -->
+  <div class="search-section">
+    <div class="search-input-group">
+      <input 
+        type="text" 
+        class="form-control" 
+        placeholder="Search doctors by name or specialization..." 
+        [(ngModel)]="searchKeyword"
+        (keyup.enter)="searchDoctors()"
+      >
+      <button class="btn btn-secondary" (click)="searchDoctors()">
+        Search
+      </button>
+      <button class="btn btn-outline-secondary" (click)="clearSearch()" *ngIf="searchKeyword">
+        Clear
+      </button>
+    </div>
+  </div>
+
+  <!-- Loading Indicator -->
+  <div class="loading" *ngIf="isLoading">
+    <div class="spinner"></div>
+    <p>Loading doctors...</p>
+  </div>
+
+  <!-- Error Message -->
+  <div class="alert alert-danger" *ngIf="error">
+    <strong>Error:</strong> {{ error }}
+    <button class="btn btn-sm btn-outline-danger" (click)="loadDoctors()">
+      Retry
+    </button>
+  </div>
+
+  <!-- Doctors Table -->
+  <div class="table-container" *ngIf="!isLoading && !error">
+    <table class="table table-striped table-hover">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Name</th>
+          <th>Email</th>
+          <th>Phone</th>
+          <th>Specialization</th>
+          <th>License</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let doctor of filteredDoctors; trackBy: trackByDoctorId">
+          <td>{{ doctor.id }}</td>
+          <td>
+            <strong>{{ doctor.firstName }} {{ doctor.lastName }}</strong>
+          </td>
+          <td>
+            <a href="mailto:{{ doctor.email }}">{{ doctor.email }}</a>
+          </td>
+          <td>
+            <a href="tel:{{ doctor.phone }}">{{ doctor.phone }}</a>
+          </td>
+          <td>
+            <span class="badge badge-info">{{ doctor.specialization }}</span>
+          </td>
+          <td>{{ doctor.licenseNumber || 'N/A' }}</td>
+          <td class="actions">
+            <button 
+              class="btn btn-sm btn-outline-primary" 
+              (click)="editDoctor(doctor)"
+              title="Edit Doctor"
+            >
+              Edit
+            </button>
+            <button 
+              class="btn btn-sm btn-outline-danger" 
+              (click)="deleteDoctor(doctor)"
+              title="Delete Doctor"
+            >
+              Delete
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- Empty State -->
+    <div class="empty-state" *ngIf="filteredDoctors.length === 0">
+      <div class="empty-icon">👨‍⚕️</div>
+      <h3>No doctors found</h3>
+      <p *ngIf="searchKeyword">
+        No doctors match your search criteria. 
+        <button class="btn btn-link" (click)="clearSearch()">Clear search</button>
+      </p>
+      <p *ngIf="!searchKeyword">
+        Get started by adding your first doctor to the system.
+      </p>
+      <button class="btn btn-primary" (click)="addDoctor()">
+        Add First Doctor
+      </button>
+    </div>
+  </div>
+</div>
